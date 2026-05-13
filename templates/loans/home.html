@@ -1,0 +1,84 @@
+{% extends 'loans/base.html' %}
+{% block content %}
+
+<div style="text-align: center; padding: 30px;">
+    <h1>Welcome to the Loaning System</h1>
+    <p>Manage borrowers, loan applications, and payments all in one place.</p>
+</div>
+
+<!-- Stats Row -->
+<div style="display: flex; gap: 20px; justify-content: center; margin: 30px 0;">
+
+    <div style="border: 1px solid #ccc; border-radius: 8px; padding: 20px; width: 180px; text-align: center;">
+        <h2 style="margin: 0; font-size: 2em;">{{ borrower_count }}</h2>
+        <p>Total Borrowers</p>
+        <a href="/borrowers/">View All</a>
+    </div>
+
+    <div style="border: 1px solid #ccc; border-radius: 8px; padding: 20px; width: 180px; text-align: center;">
+        <h2 style="margin: 0; font-size: 2em;">{{ loan_count }}</h2>
+        <p>Total Loans</p>
+        <a href="/loans/">View All</a>
+    </div>
+
+    <div style="border: 1px solid #ccc; border-radius: 8px; padding: 20px; width: 180px; text-align: center;">
+        <h2 style="margin: 0; font-size: 2em;">{{ active_loans }}</h2>
+        <p>Active Loans</p>
+        <a href="/loans/">View All</a>
+    </div>
+
+</div>
+
+<!-- Quick Actions -->
+<div style="text-align: center; margin-top: 20px;">
+    <h2>Quick Actions</h2>
+    <div style="display: flex; gap: 16px; justify-content: center; margin-top: 16px;">
+
+        <a href="/borrowers/add/" style="
+            display: block;
+            padding: 16px 24px;
+            background-color: #4CAF50;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-size: 1em;">
+            + Add Borrower
+        </a>
+
+        <a href="/loans/apply/" style="
+            display: block;
+            padding: 16px 24px;
+            background-color: #2196F3;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-size: 1em;">
+            + Apply for Loan
+        </a>
+
+        <a href="/loans/" style="
+            display: block;
+            padding: 16px 24px;
+            background-color: #FF9800;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-size: 1em;">
+            View All Loans
+        </a>
+
+        <a href="/borrowers/" style="
+            display: block;
+            padding: 16px 24px;
+            background-color: #9C27B0;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-size: 1em;">
+            View All Borrowers
+        </a>
+
+    </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,16 @@
+{% extends 'loans/base.html' %}
+{% block content %}
+<h2>Borrowers</h2>
+<a href="/borrowers/add/">+ Add Borrower</a>
+<table border="1" cellpadding="6">
+    <tr><th>Name</th><th>Email</th><th>Income</th><th>Total Loans</th></tr>
+    {% for b in borrowers %}
+    <tr>
+        <td>{{ b.get_display_name }}</td>
+        <td>{{ b.email }}</td>
+        <td>₱{{ b.monthly_income }}</td>
+        <td>{{ b.total_loans }}</td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}

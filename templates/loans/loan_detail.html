@@ -1,0 +1,37 @@
+{% extends 'loans/base.html' %}
+{% block content %}
+<h2>{{ loan.get_display_name }}</h2>
+<p>Status: <strong>{{ loan.status }}</strong></p>
+<p>Total Repayable: ₱{{ loan.total_repayable }}</p>
+<p>Total Paid: ₱{{ loan.total_paid }}</p>
+<p>Balance: ₱{{ loan.balance }}</p>
+
+<h3>Update Status</h3>
+<form method="post" action="/loans/{{ loan.id }}/status/">
+    {% csrf_token %}
+    {{ status_form.as_p }}
+    <button type="submit">Update</button>
+</form>
+
+<h3>Record Payment</h3>
+<form method="post" action="/loans/{{ loan.id }}/pay/">
+    {% csrf_token %}
+    {{ payment_form.as_p }}
+    <button type="submit">Pay</button>
+</form>
+
+<h3>Payment History</h3>
+<table border="1" cellpadding="6">
+    <tr><th>Amount</th><th>Date</th><th>Note</th></tr>
+    {% for p in payments %}
+    <tr>
+        <td>₱{{ p.amount }}</td>
+        <td>{{ p.paid_at }}</td>
+        <td>{{ p.note }}</td>
+    </tr>
+    {% empty %}
+    <tr><td colspan="3">No payments yet.</td></tr>
+    {% endfor %}
+</table>
+<br><a href="/loans/">← Back to Loans</a>
+{% endblock %}
